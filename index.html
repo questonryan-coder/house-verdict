@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>House Verdict — the true cost and honest score for any home you're eyeing</title>
+<meta name="description" content="Free, no signup. Enter a listing and get the true monthly cost (mortgage, PMI, tax, insurance, HOA, upkeep, commute), a weighted must-have score, red-flag risk priced in dollars, affordability checks, and a side-by-side compare of every home you save.">
+<style>
+:root{--bg:#171310;--card:#241d17;--card2:#2d241b;--ink:#f5ead9;--mut:#c9b69a;--amber:#f2b33d;--amber2:#ffcf6b;--green:#7fc97f;--red:#e8836b;--line:#453729;--radius:16px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1100px 500px at 50% -120px,#3a2a18,var(--bg));color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1060px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:clamp(30px,6vw,48px);margin:8px 0 4px;letter-spacing:.5px}
+h1 .key{color:var(--amber)}
+.sub{color:var(--mut);max-width:720px;margin:0 0 18px}
+h2{font-size:21px;margin:0 0 6px}
+h3{font-size:16px;margin:14px 0 6px;color:var(--amber2)}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:16px 0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
+input,select{width:100%;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#171310;color:var(--ink);font-size:16px}
+input:focus,select:focus{outline:2px solid var(--amber)}
+button,.banana{min-height:52px;border-radius:12px;border:1px solid var(--line);background:#171310;color:var(--ink);font-size:16px;padding:10px 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button:hover,.banana:hover{border-color:var(--amber)}
+button.primary{background:var(--amber);color:#241a08;font-weight:700;border-color:var(--amber)}
+button.primary:hover{background:var(--amber2)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.step{color:var(--amber);font-weight:700;font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+.mut{color:var(--mut);font-size:14px}
+.verdict{display:grid;grid-template-columns:190px 1fr;gap:18px;align-items:center}
+@media(max-width:640px){.verdict{grid-template-columns:1fr;text-align:center}}
+.score{font-size:64px;font-weight:800;line-height:1}
+.grade{font-size:20px;font-weight:700}
+.bar{display:flex;height:26px;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin:10px 0 6px}
+.bar div{min-width:0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--amber2);font-size:13px;text-transform:uppercase;letter-spacing:.6px}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid var(--line);font-size:13px}
+.pill.good{color:var(--green);border-color:var(--green)}
+.pill.bad{color:var(--red);border-color:var(--red)}
+.pill.mid{color:var(--amber2);border-color:var(--amber)}
+.crit{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+@media(max-width:640px){.crit{grid-template-columns:1fr}.crit .seg{justify-content:flex-start}}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:6px 12px;font-size:14px}
+.seg button.on{background:var(--amber);color:#241a08;font-weight:700;border-color:var(--amber)}
+.flag{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:52px}
+.flag input{width:26px;height:26px;min-height:26px;flex:0 0 auto;margin-top:2px;accent-color:var(--amber)}
+.flag .amt{margin-left:auto;color:var(--red);font-weight:700;white-space:nowrap}
+.badges{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.badge{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;opacity:.45}
+.badge.earned{opacity:1;border-color:var(--amber);background:#2d241b}
+.badge .ic{font-size:26px}
+.badge b{display:block;margin:4px 0 2px}
+.badge span{font-size:12px;color:var(--mut)}
+.tip{text-align:center}
+.tip .bananas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+.banana{background:#171310;font-weight:600}
+.banana:hover{transform:translateY(-2px)}
+.door{display:block;text-align:center;margin-top:14px;color:var(--amber2)}
+.sticky{position:sticky;top:0;z-index:5;background:rgba(23,19,16,.94);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center;font-weight:600}
+.sticky .v{color:var(--amber2)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--amber);color:#241a08;font-weight:700;padding:12px 20px;border-radius:999px;display:none;z-index:9;max-width:92vw;text-align:center}
+.small{font-size:13px;color:var(--mut)}
+@media print{.sticky,.tip,button{display:none!important}body{background:#fff;color:#000}.card{border-color:#999;background:#fff;box-shadow:none}input,select{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<div class="sticky" id="stickyBar"><span>Verdict: <span class="v" id="stickyVerdict">—</span></span><span>Score <span class="v" id="stickyScore">—</span></span><span>True cost <span class="v" id="stickyCost">—</span>/mo</span></div>
+<div class="wrap">
+<header>
+<h1>House <span class="key">Verdict</span> 🔑</h1>
+<p class="sub">The listing price is the smallest lie a house tells. Enter any home you're eyeing and get the <b>true monthly cost</b> — mortgage, PMI, tax, insurance, HOA, upkeep and the commute — plus an honest must-have score, red flags priced in dollars, and a side-by-side compare of every home you save. Free, no signup, your numbers never leave this browser.</p>
+<div class="row">
+<button class="primary" id="exampleBtn" type="button">Try an example home</button>
+<button id="resetBtn" type="button">Start fresh</button>
+</div>
+</header>
+
+<section class="card tip" aria-label="Tip jar">
+<h2>🍌 Feed KONG a banana</h2>
+<div class="bananas">
+<a class="banana" href="https://paypal.me/queston/3" target="_blank" rel="noopener">Banana $3</a>
+<a class="banana" href="https://paypal.me/queston/5" target="_blank" rel="noopener">Banana Bunch $5</a>
+<a class="banana" href="https://paypal.me/queston/10" target="_blank" rel="noopener">Banana Feast $10</a>
+</div>
+<p class="mut">Built by Queston + KONG and kept free on purpose — feed KONG a banana if it made your day.</p>
+</section>
+
+<section class="card">
+<p class="step">Step 1 · The home</p>
+<h2>What are you looking at?</h2>
+<div class="grid">
+<div><label for="name">Nickname (street, area…)</label><input id="name" type="text" placeholder="e.g. Culver St rental" autocomplete="off"></div>
+<div><label for="price">Price ($)</label><input id="price" type="number" min="0" step="1000" value="285000"></div>
+<div><label for="sqft">Living space (sq ft)</label><input id="sqft" type="number" min="0" step="50" value="1450"></div>
+<div><label for="beds">Bedrooms</label><input id="beds" type="number" min="0" max="12" step="1" value="3"></div>
+<div><label for="baths">Bathrooms</label><input id="baths" type="number" min="0" max="10" step="0.5" value="2"></div>
+<div><label for="yearBuilt">Year built</label><input id="yearBuilt" type="number" min="1800" max="2100" step="1" value="1998"></div>
+<div><label for="hoa">HOA dues ($/month, 0 if none)</label><input id="hoa" type="number" min="0" step="5" value="0"></div>
+<div><label for="commuteMi">One-way commute (miles)</label><input id="commuteMi" type="number" min="0" step="1" value="9"></div>
+</div>
+</section>
+
+<section class="card">
+<p class="step">Step 2 · The money</p>
+<h2>How would you actually pay for it?</h2>
+<div class="grid">
+<div><label for="downPct">Down payment (%)</label><input id="downPct" type="number" min="0" max="100" step="0.5" value="10"></div>
+<div><label for="rate">Interest rate (% / year)</label><input id="rate" type="number" min="0" max="30" step="0.125" value="6.5"></div>
+<div><label for="term">Loan term (years)</label><select id="term"><option>30</option><option>20</option><option>15</option></select></div>
+<div><label for="taxRate">Property tax (% of price / year)</label><input id="taxRate" type="number" min="0" max="5" step="0.05" value="0.65"></div>
+<div><label for="insurance">Home insurance ($/year)</label><input id="insurance" type="number" min="0" step="50" value="1600"></div>
+<div><label for="income">Household income ($/month, before tax)</label><input id="income" type="number" min="0" step="100" value="6500"></div>
+<div><label for="debts">Other monthly debts ($ — car, cards, loans)</label><input id="debts" type="number" min="0" step="25" value="350"></div>
+<div><label for="rentNow">Rent you pay now ($/month)</label><input id="rentNow" type="number" min="0" step="25" value="1595"></div>
+</div>
+<p class="small">Tax default 0.65% is roughly Arizona; big-city rates run 1–2.5%. PMI is estimated at 0.55%/yr of the loan when you put under 20% down, and drops off at 20% equity. Upkeep is the honest 1%-of-price-per-year rule. Commute uses the IRS-style 67¢/mile, 21 workdays a month.</p>
+</section>
+
+<section class="card" id="verdictCard">
+<p class="step">The verdict</p>
+<div class="verdict">
+<div><div class="score" id="scoreNum">—</div><div class="grade" id="gradeWord">—</div><div class="mut" id="scoreNote"></div></div>
+<div>
+<h2 id="verdictLine">—</h2>
+<p id="verdictWhy" class="mut"></p>
+<div class="bar" id="costBar" aria-hidden="true"></div>
+<div class="legend" id="costLegend"></div>
+</div>
+</div>
+<h3>True monthly cost, line by line</h3>
+<table><tbody id="costTable"></tbody></table>
+<h3>Can you carry it?</h3>
+<table><tbody id="affordTable"></tbody></table>
+<h3>Cash you need before the keys</h3>
+<table><tbody id="cashTable"></tbody></table>
+<p class="small" id="rentNote"></p>
+</section>
+
+<section class="card">
+<p class="step">Step 3 · Must-haves</p>
+<h2>Does it have what your life needs?</h2>
+<p class="mut">Mark how much each thing matters to you, then whether this home has it. Must-haves weigh triple — a house that fails one can't score its way out with granite.</p>
+<div id="critList"></div>
+</section>
+
+<section class="card">
+<p class="step">Step 4 · Red flags</p>
+<h2>What could bite you later?</h2>
+<p class="mut">Tick anything true of this home. Each flag prices a realistic reserve into your cash-to-close and drags the score — the stuff listings never put in the photos.</p>
+<div id="flagList"></div>
+<p><b>Red-flag reserve:</b> <span id="flagTotal">$0</span></p>
+</section>
+
+<section class="card">
+<p class="step">Step 5 · Compare</p>
+<h2>Save it and line it up against the others</h2>
+<div class="row">
+<button class="primary" id="saveBtn" type="button">Save this home to the compare board</button>
+<button id="copyBtn" type="button">Copy the verdict</button>
+<button id="printBtn" type="button">Print / save PDF</button>
+</div>
+<div id="compareWrap" style="overflow-x:auto;margin-top:14px"></div>
+<p class="small">Saved homes live only in this browser. Tap a saved home's name to load it back into the form.</p>
+</section>
+
+<section class="card">
+<h2>Badges — earned only from your own house hunting</h2>
+<div class="badges" id="badgeGrid"></div>
+<p class="mut" id="statsLine"></p>
+</section>
+
+<section class="card tip" aria-label="Tip jar">
+<h2>🍌 Feed KONG a banana</h2>
+<div class="bananas">
+<a class="banana" href="https://paypal.me/queston/3" target="_blank" rel="noopener">Banana $3</a>
+<a class="banana" href="https://paypal.me/queston/5" target="_blank" rel="noopener">Banana Bunch $5</a>
+<a class="banana" href="https://paypal.me/queston/10" target="_blank" rel="noopener">Banana Feast $10</a>
+</div>
+<p class="mut">Built by Queston + KONG and kept free on purpose — feed KONG a banana if it made your day.</p>
+<a class="door" href="https://walknsit.com" target="_blank" rel="noopener">New yard, same dog — when travel calls, find a sitter at WalkNSit →</a>
+</section>
+
+<p class="small">Estimates, not a lender quote: rates, taxes, insurance and PMI vary by lender, county and credit. Use the verdict to rank homes and spot the expensive ones early — then get real numbers before you sign anything.</p>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ---------- pure math (tested headless) ---------- */
+function clamp(v,lo,hi){return Math.min(hi,Math.max(lo,v));}
+function monthlyPI(loan,ratePct,years){
+  if(loan<=0)return 0;
+  var r=ratePct/100/12,n=years*12;
+  if(r===0)return loan/n;
+  return loan*r/(1-Math.pow(1+r,-n));
+}
+function pmiMonthly(loan,downPct){
+  if(downPct>=20||loan<=0)return 0;
+  return loan*0.0055/12; /* ~0.55%/yr until 20% equity */
+}
+function trueMonthly(h){
+  var down=h.price*h.downPct/100, loan=Math.max(0,h.price-down);
+  var pi=monthlyPI(loan,h.rate,h.term);
+  var pmi=pmiMonthly(loan,h.downPct);
+  var tax=h.price*h.taxRate/100/12;
+  var ins=h.insurance/12;
+  var upkeep=h.price*0.01/12; /* 1%/yr rule */
+  var commute=h.commuteMi*2*21*0.67;
+  var total=pi+pmi+tax+ins+h.hoa+upkeep+commute;
+  return {down:down,loan:loan,pi:pi,pmi:pmi,tax:tax,ins:ins,hoa:h.hoa,upkeep:upkeep,commute:commute,total:total,
+          lender:pi+pmi+tax+ins+h.hoa};
+}
+function cashToClose(h,flagReserve){
+  var m=trueMonthly(h);
+  var closing=h.price*0.025; /* ~2.5% closing costs */
+  var moving=1200;
+  var cushion=m.total*3; /* 3 months of true cost */
+  return {down:m.down,closing:closing,moving:moving,cushion:cushion,flags:flagReserve||0,
+          total:m.down+closing+moving+cushion+(flagReserve||0)};
+}
+var CRITERIA=[
+ {id:"yard",label:"A real yard (dogs, kids, garden, room to breathe)"},
+ {id:"parking",label:"Parking / storage for your vehicles & gear (RV, trailer, work truck)"},
+ {id:"nohoa",label:"No HOA — or one you can actually live with"},
+ {id:"quiet",label:"Quiet street, peace you can keep"},
+ {id:"space",label:"Enough bedrooms / space for everyone under the roof"},
+ {id:"kitchen",label:"A kitchen you'd actually cook in"},
+ {id:"shade",label:"Shade & cooling that can beat the summer"},
+ {id:"work",label:"Room to work from home without the kitchen table"},
+ {id:"safety",label:"Feels safe walking at night"},
+ {id:"grow",label:"Room to grow into — not out of — in 5 years"}
+];
+var FLAGS=[
+ {id:"roof",label:"Roof is 15+ years old or age unknown",amt:9000},
+ {id:"hvac",label:"HVAC is old, undersized, or one unit for a big house",amt:7500},
+ {id:"flood",label:"Flood zone, wash, or low lot that pools water",amt:4500},
+ {id:"hoa_rules",label:"HOA bans something you need (RV, work truck, animals, rentals)",amt:3000},
+ {id:"flip",label:"Fresh flip paint over old bones — pretty photos, tired systems",amt:5000},
+ {id:"foundation",label:"Cracks, sticking doors, or sloping floors",amt:8000},
+ {id:"plumbing",label:"Galvanized / polybutylene plumbing or sewer line unknown",amt:6500},
+ {id:"noise",label:"Backs to a busy road, flight path, or rail line",amt:2500},
+ {id:"school",label:"Zoned schools / services you'd have to work around",amt:2000},
+ {id:"deed",label:"Seller financing with unclear deed, balloon, or title questions",amt:6000}
+];
+function scoreHome(crit,flagCount,afford){
+  /* crit: {id:{want:0|1|2, has:0|0.5|1}} want 2=must,1=nice,0=skip */
+  var earned=0,possible=0,mustMissed=0;
+  CRITERIA.forEach(function(c){
+    var s=crit[c.id]||{want:1,has:0.5};
+    if(s.want===0)return;
+    var w=s.want===2?3:1;
+    possible+=w; earned+=w*s.has;
+    if(s.want===2&&s.has===0)mustMissed++;
+  });
+  var fit=possible?earned/possible:0.5;
+  var score=fit*100;
+  score-=Math.min(30,flagCount*5);          /* each red flag −5, cap −30 */
+  score-=mustMissed*8;                      /* a failed must-have really hurts */
+  if(afford&&afford.housingRatio>0.36)score-=15;
+  else if(afford&&afford.housingRatio>0.28)score-=7;
+  return {score:Math.round(clamp(score,0,100)),fit:fit,mustMissed:mustMissed};
+}
+function affordability(h,m){
+  var housingRatio=h.income>0?m.lender/h.income:0;
+  var totalRatio=h.income>0?(m.lender+h.debts)/h.income:0;
+  return {housingRatio:housingRatio,totalRatio:totalRatio,
+          housingOk:housingRatio<=0.28,totalOk:totalRatio<=0.36};
+}
+function verdictFor(score,afford,mustMissed){
+  if(score>=80&&afford.housingOk&&mustMissed===0)return {word:"Keys-worthy",line:"This one earns a serious look.",why:"It fits your must-haves, the true cost sits inside the 28% rule, and no red flag is eating the score. Verify the big systems in person, then move with confidence."};
+  if(score>=65)return {word:"Strong contender",line:"Good bones — check the weak spots before you commit.",why:"Most of what matters is here. The gaps below are where this home will cost you, so price them into your offer instead of discovering them after closing."};
+  if(score>=50)return {word:"Only at the right price",line:"Workable, but the compromises are real.",why:"You'd be trading away must-haves or carrying costs that pinch. If you pursue it, the offer should pay you for every compromise on this page."};
+  if(score>=35)return {word:"Probably pass",line:"This home fights your life more than it fits it.",why:"Failed must-haves, red flags, or a payment that breaks the rules — usually all three. Keep it on the board as a measuring stick and keep hunting."};
+  return {word:"Walk away",line:"Walk away — this one costs more than money.",why:"The score says the fit is wrong and the true cost says the carry is heavy. The right house makes both numbers boring. This isn't it."};
+}
+function rentVsOwn(h,m){
+  /* 5-year lens: rent paid vs principal built + true-cost difference */
+  var r=h.rate/100/12,n=h.term*12,bal=m.loan;
+  for(var i=0;i<60&&bal>0;i++){var interest=bal*r;bal-=(m.pi-interest);}
+  var principal=Math.max(0,m.loan-Math.max(0,bal));
+  return {rent5:h.rentNow*60,principal5:principal,ownExtra5:(m.total-h.rentNow)*60};
+}
+var BADGES=[
+ {id:"first",ic:"🔑",name:"First Verdict",how:"Score your first home",test:function(s){return s.saved>=1;}},
+ {id:"trio",ic:"🏘️",name:"Compare Three",how:"Save 3 homes to the board",test:function(s){return s.saved>=3;}},
+ {id:"five",ic:"🗂️",name:"House Hunter",how:"Save 5 homes to the board",test:function(s){return s.saved>=5;}},
+ {id:"keys",ic:"🏆",name:"Keys-Worthy Found",how:"Save a home scoring 80+",test:function(s){return s.best>=80;}},
+ {id:"flags",ic:"🚩",name:"Flag Spotter",how:"Catch 3+ red flags on one home",test:function(s){return s.maxFlags>=3;}},
+ {id:"discipline",ic:"🧭",name:"Walked Away",how:"Save a home, see it score under 40, and keep hunting (save another)",test:function(s){return s.walkedAway;}}
+];
+function fmt(n){return "$"+Math.round(n).toLocaleString("en-US");}
+if(typeof module!=="undefined"&&module.exports){module.exports={monthlyPI:monthlyPI,pmiMonthly:pmiMonthly,trueMonthly:trueMonthly,cashToClose:cashToClose,scoreHome:scoreHome,affordability:affordability,verdictFor:verdictFor,rentVsOwn:rentVsOwn,CRITERIA:CRITERIA,FLAGS:FLAGS,BADGES:BADGES,fmt:fmt};}
+
+/* ---------- browser UI ---------- */
+if(typeof document!=="undefined"){
+var $=function(id){return document.getElementById(id);};
+var FIELDS=["name","price","sqft","beds","baths","yearBuilt","hoa","commuteMi","downPct","rate","term","taxRate","insurance","income","debts","rentNow"];
+var crit={},flags={};
+CRITERIA.forEach(function(c){crit[c.id]={want:1,has:0.5};});
+crit.yard.want=2;crit.nohoa.want=2;crit.space.want=2;
+var store={saved:[],maxFlags:0};
+try{var raw=localStorage.getItem("houseVerdict");if(raw)store=JSON.parse(raw);}catch(e){}
+function persist(){try{localStorage.setItem("houseVerdict",JSON.stringify(store));}catch(e){}}
+function readForm(){
+  var h={};
+  FIELDS.forEach(function(f){var el=$(f);h[f]=f==="name"?el.value.trim():(parseFloat(el.value)||0);});
+  h.term=parseFloat($("term").value)||30;
+  return h;
+}
+function flagReserve(){var t=0,n=0;FLAGS.forEach(function(f){if(flags[f.id]){t+=f.amt;n++;}});return{total:t,count:n};}
+function compute(){
+  var h=readForm(),m=trueMonthly(h),fr=flagReserve();
+  var aff=affordability(h,m),sc=scoreHome(crit,fr.count,aff);
+  var v=verdictFor(sc.score,aff,sc.mustMissed);
+  return {h:h,m:m,fr:fr,aff:aff,sc:sc,v:v,cash:cashToClose(h,fr.total),rvo:rentVsOwn(h,m)};
+}
+var COLORS={pi:"#f2b33d",pmi:"#e8836b",tax:"#7fc97f",ins:"#6ba8e8",hoa:"#c98ae8",upkeep:"#e8d06b",commute:"#8a7a63"};
+var LABELS={pi:"Mortgage P&I",pmi:"PMI",tax:"Tax",ins:"Insurance",hoa:"HOA",upkeep:"Upkeep (1%/yr)",commute:"Commute"};
+function render(){
+  var r=compute(),h=r.h,m=r.m;
+  $("scoreNum").textContent=r.sc.score;
+  $("scoreNum").style.color=r.sc.score>=65?"var(--green)":(r.sc.score>=45?"var(--amber2)":"var(--red)");
+  $("gradeWord").textContent=r.v.word;
+  $("scoreNote").textContent="must-have fit "+Math.round(r.sc.fit*100)+"%"+(r.sc.mustMissed?" · "+r.sc.mustMissed+" must-have missed":"")+(r.fr.count?" · "+r.fr.count+" red flag"+(r.fr.count>1?"s":""):"");
+  $("verdictLine").textContent=(h.name?h.name+": ":"")+r.v.line;
+  $("verdictWhy").textContent=r.v.why;
+  $("stickyVerdict").textContent=r.v.word;
+  $("stickyScore").textContent=r.sc.score+"/100";
+  $("stickyCost").textContent=fmt(m.total);
+  var bar="",legend="";
+  Object.keys(LABELS).forEach(function(k){
+    if(m[k]<=0)return;
+    var pct=m.total?m[k]/m.total*100:0;
+    bar+='<div style="background:'+COLORS[k]+';width:'+pct+'%"></div>';
+    legend+='<span><i style="background:'+COLORS[k]+'"></i>'+LABELS[k]+" "+fmt(m[k])+"</span>";
+  });
+  $("costBar").innerHTML=bar;$("costLegend").innerHTML=legend;
+  var rows="";
+  Object.keys(LABELS).forEach(function(k){if(m[k]>0||k==="pi")rows+="<tr><td>"+LABELS[k]+"</td><td class='num'>"+fmt(m[k])+"</td></tr>";});
+  rows+="<tr><td><b>True monthly cost</b></td><td class='num'><b>"+fmt(m.total)+"</b></td></tr>";
+  rows+="<tr><td class='mut'>Lender sees (P&I+PMI+tax+ins+HOA)</td><td class='num'>"+fmt(m.lender)+"</td></tr>";
+  if(h.sqft>0)rows+="<tr><td class='mut'>Price per sq ft</td><td class='num'>"+fmt(h.price/h.sqft)+"</td></tr>";
+  $("costTable").innerHTML=rows;
+  function pill(ok,mid){return ok?"<span class='pill good'>inside the rule</span>":(mid?"<span class='pill mid'>stretching it</span>":"<span class='pill bad'>over the line</span>");}
+  $("affordTable").innerHTML=
+    "<tr><td>Housing ratio (lender payment ÷ income) — 28% rule</td><td class='num'>"+Math.round(r.aff.housingRatio*100)+"% "+pill(r.aff.housingOk,r.aff.housingRatio<=0.36)+"</td></tr>"+
+    "<tr><td>Total debt ratio (housing + other debts) — 36% rule</td><td class='num'>"+Math.round(r.aff.totalRatio*100)+"% "+pill(r.aff.totalOk,r.aff.totalRatio<=0.43)+"</td></tr>"+
+    "<tr><td>True cost vs rent now ("+fmt(h.rentNow)+")</td><td class='num'>"+(m.total>=h.rentNow?"+":"−")+fmt(Math.abs(m.total-h.rentNow))+"/mo</td></tr>";
+  var c=r.cash;
+  $("cashTable").innerHTML=
+    "<tr><td>Down payment ("+h.downPct+"%)</td><td class='num'>"+fmt(c.down)+"</td></tr>"+
+    "<tr><td>Closing costs (~2.5%)</td><td class='num'>"+fmt(c.closing)+"</td></tr>"+
+    "<tr><td>Moving & first-week setup</td><td class='num'>"+fmt(c.moving)+"</td></tr>"+
+    "<tr><td>3-month true-cost cushion</td><td class='num'>"+fmt(c.cushion)+"</td></tr>"+
+    (c.flags?"<tr><td>Red-flag reserve</td><td class='num'>"+fmt(c.flags)+"</td></tr>":"")+
+    "<tr><td><b>Cash to keys, honestly</b></td><td class='num'><b>"+fmt(c.total)+"</b></td></tr>";
+  $("rentNote").textContent="Five-year lens: renting at "+fmt(h.rentNow)+" pays "+fmt(r.rvo.rent5)+" to a landlord. Owning this home builds about "+fmt(r.rvo.principal5)+" of principal in 5 years"+
+    (r.rvo.ownExtra5>0?", while costing "+fmt(r.rvo.ownExtra5)+" more than rent over the same stretch — the gap has to be worth it in stability, space, and peace.":", and the true cost already beats your rent — that's the rare listing worth circling.");
+  $("flagTotal").textContent=fmt(r.fr.total)+(r.fr.count?" ("+r.fr.count+" flagged)":"");
+  renderCompare();renderBadges();
+}
+function buildCrit(){
+  var html="";
+  CRITERIA.forEach(function(c){
+    var s=crit[c.id];
+    html+='<div class="crit"><div>'+c.label+'</div>'+
+      '<div class="seg" role="group" aria-label="Importance">'+
+      [2,1,0].map(function(w){return '<button type="button" data-crit="'+c.id+'" data-want="'+w+'" class="'+(s.want===w?"on":"")+'">'+(w===2?"Must":w===1?"Nice":"Skip")+"</button>";}).join("")+"</div>"+
+      '<div class="seg" role="group" aria-label="Has it">'+
+      [1,0.5,0].map(function(v){return '<button type="button" data-crit="'+c.id+'" data-has="'+v+'" class="'+(s.has===v?"on":"")+'">'+(v===1?"Has it":v===0.5?"Partial":"No")+"</button>";}).join("")+"</div></div>";
+  });
+  $("critList").innerHTML=html;
+  Array.prototype.forEach.call($("critList").querySelectorAll("button"),function(b){
+    b.addEventListener("click",function(){
+      if(b.dataset.want!==undefined)crit[b.dataset.crit].want=parseFloat(b.dataset.want);
+      if(b.dataset.has!==undefined)crit[b.dataset.crit].has=parseFloat(b.dataset.has);
+      buildCrit();render();
+    });
+  });
+}
+function buildFlags(){
+  $("flagList").innerHTML=FLAGS.map(function(f){
+    return '<label class="flag"><input type="checkbox" data-flag="'+f.id+'"'+(flags[f.id]?" checked":"")+'><span>'+f.label+'</span><span class="amt">+'+fmt(f.amt)+"</span></label>";
+  }).join("");
+  Array.prototype.forEach.call($("flagList").querySelectorAll("input"),function(inp){
+    inp.addEventListener("change",function(){flags[inp.dataset.flag]=inp.checked;render();});
+  });
+}
+function stats(){
+  var best=0,walked=false;
+  store.saved.forEach(function(s,i){best=Math.max(best,s.score);if(s.score<40&&i<store.saved.length-1)walked=true;});
+  return {saved:store.saved.length,best:best,maxFlags:store.maxFlags||0,walkedAway:walked};
+}
+function renderBadges(){
+  var s=stats();
+  $("badgeGrid").innerHTML=BADGES.map(function(b){
+    var got=b.test(s);
+    return '<div class="badge'+(got?" earned":"")+'"><div class="ic">'+b.ic+"</div><b>"+b.name+"</b><span>"+b.how+"</span></div>";
+  }).join("");
+  $("statsLine").textContent=s.saved?("Your board: "+s.saved+" home"+(s.saved>1?"s":"")+" scored · best score "+s.best+" · most red flags caught on one home: "+s.maxFlags+"."):"Nothing saved yet — score a home and save it to start your board.";
+}
+function renderCompare(){
+  if(!store.saved.length){$("compareWrap").innerHTML='<p class="mut">No homes saved yet. The compare board is where good decisions happen — one listing always looks fine alone.</p>';return;}
+  var sorted=store.saved.slice().sort(function(a,b){return b.score-a.score;});
+  var html="<table><tr><th>Home</th><th class='num'>Score</th><th>Verdict</th><th class='num'>Price</th><th class='num'>True $/mo</th><th class='num'>Cash to keys</th><th class='num'>Flags</th><th></th></tr>";
+  sorted.forEach(function(s){
+    html+="<tr><td><button type='button' data-load='"+s.id+"' style='min-height:44px'>"+escapeHtml(s.name||"Untitled home")+"</button></td>"+
+      "<td class='num'><b>"+s.score+"</b></td><td>"+escapeHtml(s.word)+"</td><td class='num'>"+fmt(s.price)+"</td>"+
+      "<td class='num'>"+fmt(s.total)+"</td><td class='num'>"+fmt(s.cash)+"</td><td class='num'>"+s.flagCount+"</td>"+
+      "<td><button type='button' data-del='"+s.id+"' aria-label='Remove' style='min-height:44px'>✕</button></td></tr>";
+  });
+  html+="</table>";
+  $("compareWrap").innerHTML=html;
+  Array.prototype.forEach.call($("compareWrap").querySelectorAll("[data-del]"),function(b){
+    b.addEventListener("click",function(){store.saved=store.saved.filter(function(s){return s.id!==b.dataset.del;});persist();render();toast("Removed from the board.");});
+  });
+  Array.prototype.forEach.call($("compareWrap").querySelectorAll("[data-load]"),function(b){
+    b.addEventListener("click",function(){
+      var s=store.saved.filter(function(x){return x.id===b.dataset.load;})[0];if(!s)return;
+      FIELDS.forEach(function(f){if(s.form[f]!==undefined)$(f).value=s.form[f];});
+      crit=JSON.parse(JSON.stringify(s.crit));flags=JSON.parse(JSON.stringify(s.flags));
+      buildCrit();buildFlags();render();window.scrollTo({top:0,behavior:"smooth"});toast("Loaded "+(s.name||"home")+" back into the form.");
+    });
+  });
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.style.display="block";clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.style.display="none";},3200);}
+$("saveBtn").addEventListener("click",function(){
+  var r=compute();
+  store.maxFlags=Math.max(store.maxFlags||0,r.fr.count);
+  store.saved.push({id:"h"+Date.now(),name:r.h.name||"Untitled home",score:r.sc.score,word:r.v.word,
+    price:r.h.price,total:r.m.total,cash:r.cash.total,flagCount:r.fr.count,
+    form:JSON.parse(JSON.stringify(r.h)),crit:JSON.parse(JSON.stringify(crit)),flags:JSON.parse(JSON.stringify(flags))});
+  persist();render();
+  toast("Saved — "+(r.h.name||"home")+" scores "+r.sc.score+" ("+r.v.word+").");
+});
+$("copyBtn").addEventListener("click",function(){
+  var r=compute(),h=r.h;
+  var text="HOUSE VERDICT — "+(h.name||"Untitled home")+"\nScore "+r.sc.score+"/100 · "+r.v.word+"\n"+
+    "Price "+fmt(h.price)+" · True cost "+fmt(r.m.total)+"/mo (mortgage "+fmt(r.m.pi)+
+    (r.m.pmi?", PMI "+fmt(r.m.pmi):"")+", tax "+fmt(r.m.tax)+", insurance "+fmt(r.m.ins)+
+    (r.m.hoa?", HOA "+fmt(r.m.hoa):"")+", upkeep "+fmt(r.m.upkeep)+", commute "+fmt(r.m.commute)+")\n"+
+    "Housing ratio "+Math.round(r.aff.housingRatio*100)+"% (28% rule) · Cash to keys "+fmt(r.cash.total)+
+    (r.fr.count?" · "+r.fr.count+" red flags ("+fmt(r.fr.total)+" reserve)":"")+"\n"+r.v.line;
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast("Verdict copied — paste it anywhere.");},function(){toast("Copy blocked by the browser.");});}
+  else toast("Copy isn't available in this browser.");
+});
+$("printBtn").addEventListener("click",function(){window.print();});
+$("exampleBtn").addEventListener("click",function(){
+  var ex={name:"Maple Court 3-bed",price:285000,sqft:1450,beds:3,baths:2,yearBuilt:1998,hoa:0,commuteMi:9,downPct:10,rate:6.5,term:30,taxRate:0.65,insurance:1600,income:6500,debts:350,rentNow:1595};
+  FIELDS.forEach(function(f){$(f).value=ex[f];});
+  crit.yard={want:2,has:1};crit.parking={want:1,has:0.5};crit.nohoa={want:2,has:1};crit.quiet={want:1,has:1};
+  crit.space={want:2,has:1};crit.kitchen={want:1,has:0.5};crit.shade={want:1,has:0.5};crit.work={want:1,has:0.5};
+  crit.safety={want:1,has:1};crit.grow={want:1,has:1};
+  flags={roof:true};
+  buildCrit();buildFlags();render();
+  toast("Example loaded — a solid 3-bed with an aging roof. Tweak anything.");
+});
+$("resetBtn").addEventListener("click",function(){
+  FIELDS.forEach(function(f){$(f).value=f==="name"?"":$(f).defaultValue;});
+  $("term").value="30";
+  CRITERIA.forEach(function(c){crit[c.id]={want:1,has:0.5};});
+  crit.yard.want=2;crit.nohoa.want=2;crit.space.want=2;
+  flags={};buildCrit();buildFlags();render();toast("Fresh form — your saved board is untouched.");
+});
+FIELDS.forEach(function(f){$(f).addEventListener("input",render);$(f).addEventListener("change",render);});
+buildCrit();buildFlags();render();
+}
+</script>
+</body>
+</html>
